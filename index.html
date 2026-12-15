@@ -146,6 +146,47 @@
   .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
   .js .reveal.in { opacity: 1; transform: none; }
 
+
+  /* DEMOS */
+  .demo-btn { margin-top: 18px; align-self: flex-start; cursor: pointer; font: inherit; font-weight: 600; }
+  dialog#demo { margin: auto; width: min(1000px, 96vw); max-height: 92vh; background: var(--bg2); color: var(--text); border: 1px solid rgba(229,9,20,.55); border-radius: 16px; padding: 0; box-shadow: 0 30px 90px rgba(229,9,20,.25); }
+  dialog#demo::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(4px); }
+  .dh { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg2); z-index: 2; }
+  .dh h3 { font-size: 1.2rem; }
+  .dh small { display: block; color: var(--muted); font-family: Inter, sans-serif; font-weight: 400; font-size: .82rem; }
+  .x { flex: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: #fff; font-size: 1.3rem; cursor: pointer; }
+  .x:hover { border-color: var(--red); }
+  .db { padding: 20px; display: grid; gap: 16px; }
+  .row { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 16px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .panel h4 { font-size: .95rem; margin-bottom: 10px; color: #e5e5e5; }
+  .ctrls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ctrls button, .db select, .db input, .db textarea { min-height: 42px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line); background: #0d0d0d; color: #fff; font: inherit; font-size: 16px; }
+  .ctrls button { cursor: pointer; font-size: .9rem; text-align: left; }
+  .ctrls button:hover, .ctrls button.on { border-color: var(--red); background: #1f0809; }
+  .db textarea { padding: 10px 14px; min-height: 70px; width: 100%; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap: 10px; }
+  .kpi { background: #0d0d0d; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .kpi span { display: block; color: var(--muted); font-size: .78rem; }
+  .kpi b { font-family: "Space Grotesk", sans-serif; font-size: 1.35rem; }
+  .kpi.bad { border-color: var(--red); } .kpi.bad b { color: var(--red2); }
+  .db canvas { width: 100%; display: block; border-radius: 8px; background: #0b0b0b; }
+  .log { font: 13px/1.5 ui-monospace, Consolas, monospace; max-height: 220px; overflow: auto; color: #d4d4d4; }
+  .log div { padding: 4px 0; border-bottom: 1px dashed #222; }
+  .log .al { color: var(--red2); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  .tbl th, .tbl td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #222; }
+  .tbl th { color: var(--muted); font-weight: 500; }
+  .tbl input { min-height: 34px; width: 90px; padding: 0 8px; }
+  .scroll { overflow-x: auto; }
+  pre.sql { font: 12.5px/1.5 ui-monospace, Consolas, monospace; background: #0b0b0b; border: 1px solid #222; border-radius: 8px; padding: 10px 12px; color: #fca5a5; overflow-x: auto; white-space: pre; }
+  .field { display: grid; gap: 4px; margin-bottom: 10px; }
+  .field label { color: var(--muted); font-size: .85rem; }
+  .report { background: #fff; color: #111; border-radius: 8px; padding: 18px; font-size: .9rem; }
+  .report h5 { font-size: 1.05rem; border-bottom: 2px solid var(--red); padding-bottom: 6px; margin-bottom: 10px; }
+  .report img { max-width: 140px; border-radius: 6px; margin: 6px 6px 0 0; }
+  .note { color: var(--muted); font-size: .82rem; }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr !important; } }
   @media (max-width: 860px) {
     .about { grid-template-columns: 1fr; }
     .pipe { grid-template-columns: 1fr; }
@@ -241,6 +282,7 @@
   <div class="wrap">
     <p class="kicker reveal">Projetos</p>
     <h2 class="reveal">O que eu já construí</h2>
+    <p class="reveal" style="color:#d4d4d4;margin:-18px 0 26px">Cada projeto tem uma demonstração interativa com dados simulados. Clique em <strong>Testar demo</strong> e experimente.</p>
     <div class="filters reveal" role="group" aria-label="Filtrar projetos">
       <button class="on" data-f="all">Todos</button>
       <button data-f="dados">Engenharia de dados</button>
@@ -264,6 +306,7 @@
           <summary>Ver detalhes técnicos</summary>
           <p>Dois microcontroladores ESP32 coletam temperatura e umidade a cada 5 minutos e tensão e corrente a cada 30 segundos. Os dados ficam em fila local e só são apagados depois da confirmação do banco, com <code>ON CONFLICT DO NOTHING</code> para evitar duplicidade. O modelo foi treinado com dados reais de aparelhos split e compara o consumo medido com o esperado.</p>
         </details>
+        <button class="btn red demo-btn" data-demo="tcc" type="button">▶ Testar demo interativa</button>
         <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">IoT</span></div>
       </article>
 
@@ -281,6 +324,7 @@
           <summary>Ver detalhes técnicos</summary>
           <p>O vídeo vira métricas por janela de tempo (distância percorrida, % do tempo ativo, idas à água e ao comedouro). Essas métricas alimentam um baseline por animal e por hora, e um alerta só dispara quando o desvio persiste. Tem simulador de dados sintéticos para testar sem câmera.</p>
         </details>
+        <button class="btn red demo-btn" data-demo="zoo" type="button">▶ Testar demo interativa</button>
         <div class="chips"><span class="chip">Python</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">FastAPI</span><span class="chip">SQLite</span></div>
       </article>
 
@@ -298,13 +342,14 @@
           <summary>Ver detalhes técnicos</summary>
           <p>Backend em FastAPI serve a API e o frontend React no mesmo container. Os administradores criam formulários personalizados e os usuários preenchem pelo navegador ou pelo app instalado no celular.</p>
         </details>
+        <button class="btn red demo-btn" data-demo="vital" type="button">▶ Testar demo interativa</button>
         <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span></div>
       </article>
 
       <article class="card reveal" data-cat="sql web">
         <span class="tag">Empresa própria</span>
         <h3>ZenCode</h3>
-        <p>Plataforma de gestão para empresas em que as regras de negócio e a segurança ficam no banco de dados.</p>
+        <p>Sistema de gestão (ERP) para empresas, com módulos de estoque, vendas, compras, financeiro, fiscal, RH e manutenção. As regras de negócio e a segurança ficam no banco de dados.</p>
         <ul>
           <li>Um banco PostgreSQL isolado por cliente (segurança e LGPD)</li>
           <li>Regras em SQL: funções, triggers e Row Level Security</li>
@@ -315,6 +360,7 @@
           <summary>Ver detalhes técnicos</summary>
           <p>Cada tabela de negócio tem empresa, datas e autores de criação e alteração, exclusão lógica e histórico gravado por trigger. As permissões são checadas no próprio banco, então a interface não consegue ver dados de outra empresa.</p>
         </details>
+        <button class="btn red demo-btn" data-demo="zen" type="button">▶ Testar demo interativa</button>
         <div class="chips"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
       </article>
 
@@ -352,6 +398,11 @@
   </div>
 </section>
 </main>
+
+<dialog id="demo" aria-labelledby="demoTitle">
+  <div class="dh"><h3 id="demoTitle">Demo</h3><button class="x" id="demoClose" aria-label="Fechar">×</button></div>
+  <div class="db" id="demoBody"></div>
+</dialog>
 
 <footer>
   <div class="wrap">© <span id="ano">2026</span> Miguel · Engenharia de Dados</div>
@@ -461,6 +512,295 @@
   hero.addEventListener('pointerleave', () => { mouse = { x: -999, y: -999 }; });
   const ro = new ResizeObserver(size); ro.observe(cv);
   size(); draw();
+}
+
+// ===== DEMOS INTERATIVAS (dados simulados) =====
+{
+  const dlg = document.getElementById('demo');
+  const body = document.getElementById('demoBody');
+  const title = document.getElementById('demoTitle');
+  let stop = () => {};
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const hhmm = d => d.toTimeString().slice(0, 8);
+  const close = () => { stop(); stop = () => {}; if (dlg.open) dlg.close(); };
+  document.getElementById('demoClose').addEventListener('click', close);
+  dlg.addEventListener('close', () => { stop(); stop = () => {}; });
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+
+  const fitCanvas = cv => {
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return [c, w, h];
+  };
+
+  // ---------- TCC: pipeline IoT + ML ----------
+  const tcc = () => {
+    title.innerHTML = 'Pipeline de dados IoT + ML<small>Demonstração com dados simulados</small>';
+    body.innerHTML = `
+      <div class="kpis">
+        <div class="kpi"><span>Temperatura da sala</span><b id="tT">--</b></div>
+        <div class="kpi"><span>Umidade</span><b id="tU">--</b></div>
+        <div class="kpi"><span>Potência medida</span><b id="tP">--</b></div>
+        <div class="kpi"><span>Potência esperada (modelo)</span><b id="tE">--</b></div>
+        <div class="kpi" id="tSk"><span>Status do ar-condicionado</span><b id="tS">Normal</b></div>
+      </div>
+      <div class="row">
+        <div class="panel"><h4>Consumo em tempo real (W): medido x esperado</h4><canvas id="tC" style="height:240px"></canvas>
+          <p class="note">Vermelho: medido pelos sensores. Cinza: previsto pelo modelo para a mesma temperatura e umidade.</p></div>
+        <div class="panel"><h4>Simule um cenário</h4>
+          <div class="ctrls"><button data-m="normal" class="on">Funcionamento normal</button><button data-m="sujo">Filtro sujo (+35% consumo)</button><button data-m="porta">Porta aberta (calor entrando)</button></div>
+          <h4 style="margin-top:14px">Ingestão no banco</h4><div class="log" id="tL"></div></div>
+      </div>
+      <div class="panel"><h4>Consulta SQL sobre os dados agregados</h4>
+<pre class="sql">SELECT hora, round(avg(temperatura),1) AS temp_media, round(avg(potencia_w)) AS potencia_media,
+       bool_or(anomalia) AS teve_anomalia
+FROM medicoes_ambiente JOIN medicoes_energia USING (hora)
+GROUP BY hora ORDER BY hora DESC LIMIT 5;</pre>
+        <div class="scroll"><table class="tbl"><thead><tr><th>hora</th><th>temp_media</th><th>potencia_media</th><th>teve_anomalia</th></tr></thead><tbody id="tR"></tbody></table></div>
+        <p class="note">Na demo, cada "hora" dura 10 segundos.</p></div>`;
+    const cv = body.querySelector('#tC'); let [c, w, h] = fitCanvas(cv);
+    let mode = 'normal', t = 0, temp = 24, med = [], exp = [], id = 1000, bucket = [], rows = [];
+    body.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; body.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); }));
+    const L = body.querySelector('#tL'), R = body.querySelector('#tR');
+    const tick = () => {
+      t++;
+      const target = mode === 'porta' ? 29 : 24;
+      temp += (target - temp) * .08 + (Math.random() - .5) * .15;
+      const umid = 58 + Math.sin(t / 20) * 4 + Math.random();
+      const expected = 900 + (temp - 22) * 140;
+      let real = expected * (1 + (Math.random() - .5) * .06);
+      if (mode === 'sujo') real *= 1.35;
+      if (mode === 'porta') real = Math.max(real, 1750 + Math.random() * 60);
+      const anom = real > expected * 1.2;
+      med.push(real); exp.push(expected); if (med.length > 80) { med.shift(); exp.shift(); }
+      body.querySelector('#tT').textContent = temp.toFixed(1) + ' °C';
+      body.querySelector('#tU').textContent = umid.toFixed(0) + ' %';
+      body.querySelector('#tP').textContent = real.toFixed(0) + ' W';
+      body.querySelector('#tE').textContent = expected.toFixed(0) + ' W';
+      body.querySelector('#tS').textContent = anom ? 'Anomalia' : 'Normal';
+      body.querySelector('#tSk').classList.toggle('bad', anom);
+      id++;
+      const line = document.createElement('div');
+      line.className = anom ? 'al' : '';
+      line.textContent = `${hhmm(new Date())} INSERT id=${id} temp=${temp.toFixed(1)} pot=${real.toFixed(0)}W → 201 OK${anom ? '  ⚠ consumo acima do esperado' : ''}`;
+      L.prepend(line); while (L.children.length > 30) L.lastChild.remove();
+      bucket.push({ temp, real, anom });
+      if (bucket.length === 10) {
+        const n = new Date(); const hr = String((n.getHours() + rows.length) % 24).padStart(2, '0') + ':00';
+        rows.unshift([hr, (bucket.reduce((a, b) => a + b.temp, 0) / 10).toFixed(1), Math.round(bucket.reduce((a, b) => a + b.real, 0) / 10), bucket.some(b => b.anom)]);
+        rows = rows.slice(0, 5); bucket = [];
+        R.innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="color:${r[3] ? '#ff3b3b' : '#a3a3a3'}">${r[3]}</td></tr>`).join('');
+      }
+      paint();
+    };
+    const paint = () => {
+      c.clearRect(0, 0, w, h);
+      const min = 600, max = 2300, X = i => i / 79 * (w - 40) + 34, Y = v => h - 20 - (v - min) / (max - min) * (h - 34);
+      c.fillStyle = '#737373'; c.font = '11px Inter, sans-serif';
+      [800, 1200, 1600, 2000].forEach(v => { c.fillText(v, 2, Y(v) + 4); c.strokeStyle = '#1f1f1f'; c.beginPath(); c.moveTo(34, Y(v)); c.lineTo(w, Y(v)); c.stroke(); });
+      const plot = (arr, col, lw) => { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); arr.forEach((v, i) => i ? c.lineTo(X(i), Y(v)) : c.moveTo(X(i), Y(v))); c.stroke(); };
+      plot(exp, '#8a8a8a', 1.5); plot(med, '#e50914', 2.2);
+      med.forEach((v, i) => { if (v > exp[i] * 1.2) { c.fillStyle = '#ff3b3b'; c.beginPath(); c.arc(X(i), Y(v), 3, 0, 7); c.fill(); } });
+    };
+    const iv = setInterval(tick, 1000); tick();
+    const onR = () => { [c, w, h] = fitCanvas(cv); paint(); }; const cro = new ResizeObserver(onR); cro.observe(cv);
+    stop = () => { clearInterval(iv); cro.disconnect(); };
+  };
+
+  // ---------- ZooVision ----------
+  const zoo = () => {
+    title.innerHTML = 'ZooVision<small>Visão de cima de um recinto, com dados simulados</small>';
+    body.innerHTML = `
+      <div class="row">
+        <div class="panel"><h4>Câmera do recinto (detecção e rastreamento)</h4><canvas id="zC" style="height:330px"></canvas></div>
+        <div class="panel"><h4>Simule um comportamento</h4>
+          <div class="ctrls"><button data-m="normal" class="on">Normal</button><button data-m="pacing">Pacing (andar em círculos)</button><button data-m="parado">Inatividade</button><button data-m="semagua">Não bebe água</button></div>
+          <div class="kpis" style="margin-top:14px">
+            <div class="kpi"><span>Tempo ativo</span><b id="zA">--</b></div>
+            <div class="kpi"><span>Idas à água</span><b id="zW">0</b></div>
+            <div class="kpi"><span>Distância</span><b id="zD">0 m</b></div>
+          </div>
+          <h4 style="margin-top:14px">Alertas</h4><div class="log" id="zL"><div>Aprendendo o comportamento normal…</div></div></div>
+      </div>`;
+    const cv = body.querySelector('#zC'); let [c, w, h] = fitCanvas(cv);
+    const Z = { agua: [.08, .1, .22, .2], comida: [.72, .1, .2, .18], abrigo: [.7, .66, .25, .28] };
+    let mode = 'normal', a = { x: .45, y: .5 }, tgt = { x: .5, y: .5 }, frames = 0, active = 0, water = 0, dist = 0, inWater = false, ang = 0, lastAlert = '', still = 0, sinceWater = 0, trail = [];
+    body.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; still = 0; sinceWater = 0; body.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); }));
+    const L = body.querySelector('#zL');
+    const alert = (msg, bad) => { if (msg === lastAlert) return; lastAlert = msg; const d = document.createElement('div'); if (bad) d.className = 'al'; d.textContent = `${hhmm(new Date())} ${msg}`; L.prepend(d); };
+    const inZ = (p, r) => p.x > r[0] && p.x < r[0] + r[2] && p.y > r[1] && p.y < r[1] + r[3];
+    const loop = () => {
+      frames++;
+      if (mode === 'pacing') { ang += .045; tgt = { x: .45 + Math.cos(ang) * .22, y: .45 + Math.sin(ang) * .08 }; }
+      else if (mode === 'parado') tgt = { x: .8, y: .8 };
+      else if (Math.hypot(tgt.x - a.x, tgt.y - a.y) < .02 || frames % 240 === 0) {
+        const pick = mode === 'normal' && Math.random() < .3 ? Z.agua : null;
+        tgt = pick ? { x: pick[0] + pick[2] / 2, y: pick[1] + pick[3] / 2 } : { x: .3 + Math.random() * .6, y: .3 + Math.random() * .6 };
+      }
+      const dx = tgt.x - a.x, dy = tgt.y - a.y, dd = Math.hypot(dx, dy), sp = mode === 'parado' ? .006 : .004;
+      if (dd > .003) { const s = Math.min(sp, dd); a.x += dx / dd * s; a.y += dy / dd * s; dist += s * 30; active++; } else still++;
+      const iw = inZ(a, Z.agua); if (iw && !inWater) { water++; sinceWater = 0; } inWater = iw; sinceWater++;
+      trail.push({ ...a }); if (trail.length > 140) trail.shift();
+      // alertas
+      if (frames % 30 === 0) {
+        if (mode === 'pacing' && frames > 120) alert('⚠ ALERTA: padrão repetitivo (pacing) detectado por mais de 2 h. Sinal de estresse.', 1);
+        else if (mode === 'parado' && still > 200) alert('⚠ ALERTA: inatividade 3x acima do normal para este horário.', 1);
+        else if (mode === 'semagua' && sinceWater > 300) alert('⚠ ALERTA: animal não foi à água em 6 h (normal: a cada 2 h).', 1);
+        else if (mode === 'normal' && frames > 90) alert('✓ Comportamento dentro do normal para este horário.');
+      }
+      if (mode === 'semagua' && inZ(tgt, Z.agua)) tgt = { x: .6, y: .5 };
+      body.querySelector('#zA').textContent = Math.round(active / frames * 100) + ' %';
+      body.querySelector('#zW').textContent = water;
+      body.querySelector('#zD').textContent = Math.round(dist) + ' m';
+      // desenho
+      c.fillStyle = '#10140f'; c.fillRect(0, 0, w, h);
+      const zone = (r, col, txt) => { c.fillStyle = col; c.fillRect(r[0] * w, r[1] * h, r[2] * w, r[3] * h); c.fillStyle = '#e5e5e5'; c.font = '12px Inter, sans-serif'; c.fillText(txt, r[0] * w + 6, r[1] * h + 16); };
+      zone(Z.agua, 'rgba(56,130,246,.28)', 'Água'); zone(Z.comida, 'rgba(234,179,8,.22)', 'Comedouro'); zone(Z.abrigo, 'rgba(120,113,108,.35)', 'Abrigo');
+      c.strokeStyle = 'rgba(229,9,20,.35)'; c.lineWidth = 2; c.beginPath(); trail.forEach((p, i) => i ? c.lineTo(p.x * w, p.y * h) : c.moveTo(p.x * w, p.y * h)); c.stroke();
+      const bx = a.x * w, by = a.y * h;
+      c.fillStyle = '#d97706'; c.beginPath(); c.ellipse(bx, by, 14, 9, Math.atan2(dy, dx), 0, 7); c.fill();
+      c.strokeStyle = '#e50914'; c.lineWidth = 2; c.strokeRect(bx - 24, by - 22, 48, 44);
+      c.fillStyle = '#e50914'; c.fillRect(bx - 24, by - 40, 118, 18); c.fillStyle = '#fff'; c.font = '600 11px Inter, sans-serif'; c.fillText('onça-pintada 0.94', bx - 20, by - 27);
+      raf = requestAnimationFrame(loop);
+    };
+    let raf = requestAnimationFrame(loop);
+    const onR = () => { [c, w, h] = fitCanvas(cv); }; const cro = new ResizeObserver(onR); cro.observe(cv);
+    stop = () => { cancelAnimationFrame(raf); cro.disconnect(); };
+  };
+
+  // ---------- Vital Form ----------
+  const vital = () => {
+    title.innerHTML = 'Vital Form<small>Preencha o formulário e gere o relatório. Nada é enviado: tudo fica no seu navegador.</small>';
+    body.innerHTML = `
+      <div class="row">
+        <div class="panel"><h4>Formulário: Vistoria de equipamento</h4>
+          <form id="vF">
+            <div class="field"><label for="vLocal">Local</label><input id="vLocal" required value="Sala de máquinas, bloco B"></div>
+            <div class="field"><label for="vData">Data</label><input id="vData" type="date" required></div>
+            <div class="field"><label for="vStatus">Situação</label><select id="vStatus"><option>Em ordem</option><option>Precisa de manutenção</option><option>Parado</option></select></div>
+            <div class="field"><label for="vObs">Observações</label><textarea id="vObs">Filtro com acúmulo de poeira. Recomendo limpeza em 7 dias.</textarea></div>
+            <div class="field"><label for="vFoto">Fotos (câmera ou galeria)</label><input id="vFoto" type="file" accept="image/*" multiple style="padding-top:8px"></div>
+            <div class="ctrls"><button type="submit">Enviar resposta</button></div>
+          </form></div>
+        <div class="panel"><h4>Respostas recebidas (admin)</h4>
+          <div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Local</th><th>Data</th><th>Situação</th></tr></thead><tbody id="vT"></tbody></table></div>
+          <div class="ctrls" style="margin-top:12px"><button id="vR" type="button">Gerar relatório da última resposta</button></div></div>
+      </div>
+      <div id="vOut"></div>`;
+    const d = new Date(); body.querySelector('#vData').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const resp = [{ local: 'Recepção', data: '2026-12-10', status: 'Em ordem', obs: 'Sem observações.', fotos: [] }];
+    const br = s => s.split('-').reverse().join('/');
+    const render = () => { body.querySelector('#vT').innerHTML = resp.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.local)}</td><td>${br(r.data)}</td><td style="color:${r.status === 'Em ordem' ? '#a3a3a3' : '#ff3b3b'}">${esc(r.status)}</td></tr>`).join(''); };
+    render();
+    const urls = [];
+    body.querySelector('#vF').addEventListener('submit', e => {
+      e.preventDefault();
+      const fotos = [...body.querySelector('#vFoto').files].slice(0, 4).map(f => { const u = URL.createObjectURL(f); urls.push(u); return u; });
+      resp.push({ local: body.querySelector('#vLocal').value, data: body.querySelector('#vData').value, status: body.querySelector('#vStatus').value, obs: body.querySelector('#vObs').value, fotos });
+      render();
+    });
+    body.querySelector('#vR').addEventListener('click', () => {
+      const r = resp[resp.length - 1];
+      body.querySelector('#vOut').innerHTML = `<div class="report"><h5>Relatório de vistoria nº ${resp.length}</h5>
+        <p><b>Local:</b> ${esc(r.local)}<br><b>Data:</b> ${br(r.data)}<br><b>Situação:</b> ${esc(r.status)}</p>
+        <p style="margin-top:8px"><b>Observações:</b> ${esc(r.obs)}</p>
+        ${r.fotos.length ? '<p style="margin-top:8px"><b>Fotos:</b><br>' + r.fotos.map(u => `<img src="${u}" alt="Foto anexada">`).join('') + '</p>' : '<p style="margin-top:8px;color:#666">Sem fotos anexadas.</p>'}
+        <p style="margin-top:10px;color:#666;font-size:.8rem">No sistema real, este relatório é exportado em PDF, DOCX ou Excel.</p></div>`;
+      body.querySelector('#vOut').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    stop = () => urls.forEach(u => URL.revokeObjectURL(u));
+  };
+
+  // ---------- ZenCode ----------
+  const zen = () => {
+    title.innerHTML = 'ZenCode · Sistema de gestão<small>Troque de usuário e veja a segurança do banco agindo. Dados fictícios.</small>';
+    const users = {
+      ana: { nome: 'Ana (Gerente)', empresa: 'Matriz', perms: ['stock.view', 'stock.edit', 'finance.view', 'audit.view'] },
+      bruno: { nome: 'Bruno (Vendedor)', empresa: 'Matriz', perms: ['stock.view'] },
+      carla: { nome: 'Carla (Gerente)', empresa: 'Filial Sul', perms: ['stock.view', 'stock.edit', 'finance.view', 'audit.view'] }
+    };
+    const prod = [
+      { id: 1, empresa: 'Matriz', nome: 'Parafuso M8', qtd: 340, min: 100 },
+      { id: 2, empresa: 'Matriz', nome: 'Chapa de aço 2mm', qtd: 18, min: 25 },
+      { id: 3, empresa: 'Matriz', nome: 'Rolamento 6204', qtd: 75, min: 40 },
+      { id: 4, empresa: 'Filial Sul', nome: 'Tinta epóxi 18L', qtd: 9, min: 12 },
+      { id: 5, empresa: 'Filial Sul', nome: 'Luva nitrílica', qtd: 220, min: 80 }
+    ];
+    const fin = [
+      { empresa: 'Matriz', desc: 'Pedido 1042 · Metalúrgica Alfa', valor: 1284050, venc: '20/12/2026', st: 'A receber' },
+      { empresa: 'Matriz', desc: 'Pedido 1039 · Construtora Beta', valor: 742000, venc: '10/12/2026', st: 'Atrasado' },
+      { empresa: 'Filial Sul', desc: 'Pedido 2011 · Oficina Gama', valor: 318990, venc: '18/12/2026', st: 'A receber' }
+    ];
+    const audit = [{ quando: '15/12 09:12', empresa: 'Matriz', quem: 'Ana', acao: 'UPDATE estoque "Parafuso M8": 300 → 340' }];
+    const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    let u = 'ana', tab = 'painel';
+    body.innerHTML = `
+      <div class="ctrls" role="group" aria-label="Usuário logado"><span style="align-self:center;color:#a3a3a3;font-size:.9rem">Logado como:</span>
+        ${Object.entries(users).map(([k, v]) => `<button data-u="${k}">${v.nome} · ${v.empresa}</button>`).join('')}</div>
+      <div class="row" style="grid-template-columns:minmax(0,190px) minmax(0,1fr)">
+        <div class="panel"><div class="ctrls" style="flex-direction:column" id="zTabs">
+          <button data-t="painel">📊 Painel</button><button data-t="estoque">📦 Estoque</button><button data-t="financeiro">💰 Financeiro</button><button data-t="auditoria">🧾 Auditoria</button></div>
+          <p class="note" style="margin-top:12px">Módulos reais do sistema: estoque, vendas, compras, financeiro, fiscal, RH, manutenção, previsão e relatórios.</p></div>
+        <div class="panel" id="zMain"></div>
+      </div>
+      <div class="panel"><h4>Por que o Bruno e a Carla veem coisas diferentes? Regra no banco (Row Level Security)</h4>
+<pre class="sql">CREATE POLICY estoque_select ON stock_items FOR SELECT
+  USING (company_id = core.current_company_id()
+         AND core.has_permission('stock.view'));
+
+CREATE POLICY estoque_update ON stock_items FOR UPDATE
+  USING (company_id = core.current_company_id()
+         AND core.has_permission('stock.edit'));</pre>
+        <p class="note">A tela só mostra o que o banco devolve. Mesmo que alguém burle a interface, o PostgreSQL bloqueia dados de outra empresa.</p></div>`;
+    const main = body.querySelector('#zMain');
+    const can = p => users[u].perms.includes(p);
+    const deny = p => `<p style="color:#ff3b3b">🔒 Acesso negado: o perfil de ${esc(users[u].nome)} não tem a permissão <code>${p}</code>.</p>`;
+    const draw = () => {
+      body.querySelectorAll('[data-u]').forEach(b => b.classList.toggle('on', b.dataset.u === u));
+      body.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+      const emp = users[u].empresa;
+      const P = prod.filter(p => p.empresa === emp), F = fin.filter(f => f.empresa === emp);
+      if (tab === 'painel') {
+        const baixo = P.filter(p => p.qtd < p.min).length, rec = F.reduce((a, f) => a + f.valor, 0), atr = F.filter(f => f.st === 'Atrasado').length;
+        main.innerHTML = `<h4>Painel · ${esc(emp)}</h4><div class="kpis">
+          <div class="kpi"><span>Itens em estoque</span><b>${P.length}</b></div>
+          <div class="kpi ${baixo ? 'bad' : ''}"><span>Abaixo do mínimo</span><b>${baixo}</b></div>
+          ${can('finance.view') ? `<div class="kpi"><span>A receber</span><b>${brl(rec)}</b></div><div class="kpi ${atr ? 'bad' : ''}"><span>Títulos atrasados</span><b>${atr}</b></div>` : ''}</div>
+          <p class="note" style="margin-top:10px">${P.length} de ${prod.length} produtos do banco são visíveis para este usuário.</p>`;
+      } else if (tab === 'estoque') {
+        if (!can('stock.view')) { main.innerHTML = deny('stock.view'); return; }
+        main.innerHTML = `<h4>Estoque · ${esc(emp)}</h4><div class="scroll"><table class="tbl"><thead><tr><th>Produto</th><th>Quantidade</th><th>Mínimo</th><th></th></tr></thead><tbody>
+          ${P.map(p => `<tr><td>${esc(p.nome)}</td><td>${can('stock.edit') ? `<input type="number" min="0" value="${p.qtd}" data-id="${p.id}" aria-label="Quantidade de ${esc(p.nome)}">` : p.qtd}</td><td>${p.min}</td><td style="color:#ff3b3b">${p.qtd < p.min ? 'Repor' : ''}</td></tr>`).join('')}
+          </tbody></table></div>${can('stock.edit') ? '<p class="note" style="margin-top:8px">Altere uma quantidade e veja o registro na Auditoria.</p>' : '<p class="note" style="margin-top:8px">Somente leitura: falta a permissão <code>stock.edit</code>.</p>'}`;
+        main.querySelectorAll('input[data-id]').forEach(inp => inp.addEventListener('change', () => {
+          const p = prod.find(x => x.id === +inp.dataset.id), novo = Math.max(0, Math.round(+inp.value || 0));
+          if (novo === p.qtd) return;
+          const n = new Date();
+          audit.unshift({ quando: `${String(n.getDate()).padStart(2, '0')}/${String(n.getMonth() + 1).padStart(2, '0')} ${n.toTimeString().slice(0, 5)}`, empresa: p.empresa, quem: users[u].nome.split(' ')[0], acao: `UPDATE estoque "${p.nome}": ${p.qtd} → ${novo}` });
+          p.qtd = novo; draw();
+        }));
+      } else if (tab === 'financeiro') {
+        if (!can('finance.view')) { main.innerHTML = deny('finance.view'); return; }
+        main.innerHTML = `<h4>Contas a receber · ${esc(emp)}</h4><div class="scroll"><table class="tbl"><thead><tr><th>Descrição</th><th>Valor</th><th>Vencimento</th><th>Situação</th></tr></thead><tbody>
+          ${F.map(f => `<tr><td>${esc(f.desc)}</td><td>${brl(f.valor)}</td><td>${f.venc}</td><td style="color:${f.st === 'Atrasado' ? '#ff3b3b' : '#a3a3a3'}">${f.st}</td></tr>`).join('')}</tbody></table></div>`;
+      } else {
+        if (!can('audit.view')) { main.innerHTML = deny('audit.view'); return; }
+        const A = audit.filter(a => a.empresa === emp);
+        main.innerHTML = `<h4>Auditoria · ${esc(emp)}</h4><div class="log">${A.length ? A.map(a => `<div>${a.quando} · ${esc(a.quem)} · ${esc(a.acao)}</div>`).join('') : '<div>Nenhuma alteração registrada.</div>'}</div>
+          <p class="note" style="margin-top:8px">Gravado automaticamente por um trigger no banco a cada INSERT, UPDATE ou DELETE.</p>`;
+      }
+    };
+    body.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => { u = b.dataset.u; draw(); }));
+    body.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.t; draw(); }));
+    draw();
+  };
+
+  const demos = { tcc, zoo, vital, zen };
+  document.querySelectorAll('.demo-btn').forEach(b => b.addEventListener('click', () => {
+    stop(); body.innerHTML = '';
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    demos[b.dataset.demo]();
+  }));
 }
 </script>
 </body>
