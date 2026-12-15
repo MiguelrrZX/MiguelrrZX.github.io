@@ -82,7 +82,7 @@
   .collage { position: relative; aspect-ratio: 1/1; }
   .collage img { position: absolute; border-radius: 12px; border: 1px solid #333; box-shadow: 0 20px 60px rgba(0,0,0,.6); object-fit: cover; background: #fff; }
   .collage .c1 { width: 92%; top: 4%; right: 0; aspect-ratio: 16/9; }
-  .collage .c2 { width: 62%; bottom: 10%; left: 0; aspect-ratio: 16/10; object-fit: contain; }
+  .collage .c2 { width: 62%; bottom: 10%; left: 0; aspect-ratio: 16/9; }
   .collage .c3 { width: 58%; bottom: 0; right: 4%; aspect-ratio: 16/9; border-color: var(--red); }
   @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .collage { max-width: 460px; width: 100%; } }
   section { padding: 90px 0; border-bottom: 1px solid var(--line); }
@@ -142,7 +142,10 @@
   /* VITRINE */
   .shows { display: grid; gap: 70px; }
   .show { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 40px; align-items: center; }
-  .show:nth-child(even) .media { order: 2; }
+  .show:nth-child(2) .media { order: 2; }
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+  .show.solo { display: flex; flex-direction: column; align-items: stretch; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+  .show.solo .demo-btn { margin-top: auto; } .show.solo .info { display: flex; flex-direction: column; height: 100%; } .show.solo .chips { margin-bottom: 18px; }
   .stage { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16/10; display: grid; place-items: center; }
   .stage video, .stage img { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
   .stage img[data-zoom] { cursor: zoom-in; }
@@ -163,7 +166,7 @@
   dialog#zoom::backdrop { background: rgba(0,0,0,.9); }
   dialog#zoom img { max-width: 96vw; max-height: 88vh; display: block; border-radius: 8px; background: #fff; }
   dialog#zoom p { color: #d4d4d4; text-align: center; margin-top: 8px; font-size: .9rem; }
-  @media (max-width: 860px) { .show { grid-template-columns: 1fr; gap: 20px; } .show:nth-child(even) .media { order: 0; } }
+  @media (max-width: 860px) { .show { grid-template-columns: 1fr; gap: 20px; } .show:nth-child(2) .media { order: 0; } }
   /* SKILLS */
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
   .skill { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; transition: border-color .3s; }
@@ -286,7 +289,7 @@
     </div>
     <div class="collage" aria-hidden="true">
       <img class="c1" src="media/zencode-relatorios-do-dono.jpg" alt="">
-      <img class="c2" src="media/tcc-anomalias.png" alt="">
+      <img class="c2" src="media/zencode-financeiro.jpg" alt="">
       <img class="c3" src="media/zencode-previsao-e-probabilidade.jpg" alt="">
     </div>
   </div>
@@ -343,7 +346,7 @@
   <div class="wrap">
     <p class="kicker reveal">Projetos</p>
     <h2 class="reveal">O que eu já construí</h2>
-    <p class="reveal" style="color:#d4d4d4;margin:-18px 0 26px">Vídeos, imagens e demonstrações interativas de cada projeto. Clique nas imagens para ampliar.</p>
+    <p class="reveal" style="color:#d4d4d4;margin:-18px 0 26px">Vídeos e demonstrações interativas dos projetos.</p>
     <div class="shows">
 
       <article class="show reveal">
@@ -373,49 +376,6 @@
 
       <article class="show reveal">
         <div class="media">
-          <div class="stage light"><img id="ti" src="media/tcc-modelos.png" alt="Comparação de modelos de machine learning para prever o consumo do ar-condicionado" data-zoom></div>
-          <div class="thumbs" aria-label="Imagens do TCC">
-            <button class="on" data-i="media/tcc-modelos.png" data-a="Comparação de modelos de machine learning"><img src="media/tcc-modelos.png" alt="" loading="lazy"><span>Modelos de ML</span></button>
-            <button data-i="media/tcc-anomalias.png" data-a="Detector de anomalias com autoencoder sobre dados reais dos sensores"><img src="media/tcc-anomalias.png" alt="" loading="lazy"><span>Anomalias</span></button>
-            <button data-i="media/tcc-ligacao.svg" data-a="Esquema de ligação do sensor de corrente no ESP32"><img src="media/tcc-ligacao.svg" alt="" loading="lazy"><span>Hardware</span></button>
-            <button data-i="media/tcc-demo.jpg" data-a="Painel de monitoramento em tempo real"><img src="media/tcc-demo.jpg" alt="" loading="lazy"><span>Painel</span></button>
-          </div>
-        </div>
-        <div class="info">
-          <span class="tag">TCC · Engenharia de dados + ML</span>
-          <h3>Pipeline de dados IoT + Machine Learning</h3>
-          <p>Pipeline completo que mede clima e energia de uma sala e avalia se o ar-condicionado está consumindo mais do que deveria.</p>
-          <ul>
-            <li>Sensores em ESP32 com ingestão idempotente direto no PostgreSQL, sem perda nem duplicidade</li>
-            <li>Views SQL de agregação horária e de calibração dos sensores</li>
-            <li>Dataset público com 19 planilhas tratado e unificado com pandas</li>
-            <li>Comparação de Regressão Linear, Random Forest e Gradient Boosting, e detector de anomalias com autoencoder</li>
-          </ul>
-          <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">IoT</span></div>
-          <button class="btn demo-btn" data-demo="tcc" type="button">Abrir demonstração interativa</button>
-        </div>
-      </article>
-
-      <article class="show reveal">
-        <div class="media">
-          <div class="stage auto"><img src="media/zoovision-demo.jpg" alt="Rastreamento de um animal no recinto com alerta de comportamento repetitivo" data-zoom></div>
-        </div>
-        <div class="info">
-          <span class="tag">Visão computacional</span>
-          <h3>ZooVision</h3>
-          <p>Monitora o comportamento de animais em zoológicos com câmeras e alerta quando algo foge do normal, como inatividade, andar em círculos ou não beber água.</p>
-          <ul>
-            <li>Detecção e rastreamento com YOLO e OpenCV</li>
-            <li>Séries temporais por animal, com baseline por hora do dia (mediana e MAD)</li>
-            <li>Detecção estatística de anomalias persistentes e API com alertas</li>
-          </ul>
-          <div class="chips"><span class="chip">Python</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">FastAPI</span><span class="chip">SQLite</span></div>
-          <button class="btn demo-btn" data-demo="zoo" type="button">Abrir demonstração interativa</button>
-        </div>
-      </article>
-
-      <article class="show reveal">
-        <div class="media">
           <div class="stage auto"><img src="media/vitalform-demo.jpg" alt="Formulário de coleta de dados e relatório gerado" data-zoom></div>
         </div>
         <div class="info">
@@ -431,6 +391,39 @@
           <button class="btn demo-btn" data-demo="vital" type="button">Abrir demonstração interativa</button>
         </div>
       </article>
+
+      <div class="duo">
+      <article class="show solo reveal">
+        <div class="info">
+          <span class="tag">TCC · Engenharia de dados + ML</span>
+          <h3>Pipeline de dados IoT + Machine Learning</h3>
+          <p>Pipeline completo que mede clima e energia de uma sala e avalia se o ar-condicionado está consumindo mais do que deveria.</p>
+          <ul>
+            <li>Sensores em ESP32 com ingestão idempotente direto no PostgreSQL, sem perda nem duplicidade</li>
+            <li>Views SQL de agregação horária e de calibração dos sensores</li>
+            <li>Dataset público com 19 planilhas tratado e unificado com pandas</li>
+            <li>Comparação de Regressão Linear, Random Forest e Gradient Boosting, e detector de anomalias com autoencoder</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">IoT</span></div>
+          <button class="btn demo-btn" data-demo="tcc" type="button">Abrir demonstração interativa</button>
+        </div>
+      </article>
+
+      <article class="show solo reveal">
+        <div class="info">
+          <span class="tag">Visão computacional</span>
+          <h3>ZooVision</h3>
+          <p>Monitora o comportamento de animais em zoológicos com câmeras e alerta quando algo foge do normal, como inatividade, andar em círculos ou não beber água.</p>
+          <ul>
+            <li>Detecção e rastreamento com YOLO e OpenCV</li>
+            <li>Séries temporais por animal, com baseline por hora do dia (mediana e MAD)</li>
+            <li>Detecção estatística de anomalias persistentes e API com alertas</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">FastAPI</span><span class="chip">SQLite</span></div>
+          <button class="btn demo-btn" data-demo="zoo" type="button">Abrir demonstração interativa</button>
+        </div>
+      </article>
+      </div>
 
     </div>
   </div>
