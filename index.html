@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Miguel · Desenvolvedor de software</title>
-<meta name="description" content="Portfólio de Miguel: sistemas web, IoT com ESP32 e visão computacional.">
+<title>Miguel · Dados e Engenharia de Dados</title>
+<meta name="description" content="Portfólio de Miguel: engenharia de dados, SQL, Python, analytics e IA.">
 <style>
   :root {
     --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3;
@@ -78,8 +78,8 @@
 <header>
   <div class="wrap">
     <div class="tag">&gt; olá, mundo</div>
-    <h1>Eu sou o Miguel.<br>Construo <span>software que resolve problemas reais.</span></h1>
-    <p>Sistemas web completos, IoT com ESP32 e visão computacional. Do sensor ao banco de dados, do backend ao app no celular.</p>
+    <h1>Eu sou o Miguel.<br>Transformo <span>dados em decisões.</span></h1>
+    <p>Estudante de dados na FIAP, focado em Engenharia de Dados. Construo pipelines que coletam, armazenam, tratam e analisam dados, do sensor ao modelo de machine learning.</p>
     <div class="btns">
       <a class="btn primary" href="#projetos">Ver projetos</a>
       <a class="btn" href="https://github.com/MiguelrrZX" target="_blank" rel="noopener">GitHub</a>
@@ -90,8 +90,9 @@
 <section id="sobre" class="about">
   <div class="wrap">
     <h2>Sobre mim</h2>
-    <p>Sou estudante na UFABC e fundador da ZenCode, onde desenvolvo ferramentas de gestão sob medida para empresas.</p>
-    <p>Gosto de projetos que atravessam várias camadas: firmware que lê sensores, APIs que guardam e processam os dados, modelos de machine learning que encontram padrões e interfaces que qualquer pessoa consegue usar pelo celular.</p>
+    <p>Estudo na FIAP, com formação em Banco de Dados, Data Analytics, Data Engineering e Inteligência Artificial. Meu objetivo é atuar na área de dados, especialmente em Engenharia de Dados.</p>
+    <p>Nos meus projetos, cuido do caminho completo do dado: coleta (sensores, câmeras, formulários), ingestão confiável, modelagem em PostgreSQL, tratamento com Python e pandas, e modelos de machine learning que geram alertas e indicadores.</p>
+    <p>Também sou fundador da ZenCode, onde desenvolvo sistemas de gestão sob medida para empresas, sempre com o banco de dados no centro da solução.</p>
   </div>
 </section>
 
@@ -101,14 +102,16 @@
     <div class="projects">
 
       <div class="card">
-        <div class="icon">🧩</div>
-        <h3>ZenCode</h3>
-        <p>Plataforma base para as ferramentas de gestão da ZenCode: um núcleo comum com login, empresas, usuários, permissões, auditoria e PWA, e módulos sob medida para cada cliente.</p>
+        <div class="icon">⚡</div>
+        <h3>TCC: Pipeline de dados IoT + ML</h3>
+        <p>Dois ESP32 medem temperatura, umidade, tensão e corrente de uma sala e enviam os dados direto para a nuvem. Um modelo de machine learning, treinado em dados públicos de aparelhos split, avalia se o ar-condicionado está gastando mais do que deveria.</p>
         <ul>
-          <li>Um banco Supabase isolado por cliente (segurança e LGPD)</li>
-          <li>App instalável no celular e no PC (PWA + Tauri)</li>
+          <li>Ingestão idempotente direto no PostgreSQL (Supabase), sem perda de dados</li>
+          <li>Views SQL de agregação horária e calibração</li>
+          <li>Dataset público de 19 planilhas tratado com pandas para treino</li>
+          <li>Detecção de anomalias no consumo com scikit-learn</li>
         </ul>
-        <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Tauri</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">ESP32</span></div>
       </div>
 
       <div class="card">
@@ -117,21 +120,11 @@
         <p>Visão computacional para monitorar o comportamento de animais em zoológicos e alertar quando algo foge do normal, como inatividade, andar em círculos (pacing) ou não beber água.</p>
         <ul>
           <li>Detecção e rastreamento com YOLO</li>
-          <li>"Normal" aprendido por animal e por hora do dia</li>
+          <li>Séries temporais por animal: baseline por hora do dia (mediana + MAD)</li>
+          <li>Detecção estatística de anomalias persistentes</li>
           <li>API REST com painel e alertas por webhook</li>
         </ul>
         <div class="chips"><span class="chip">Python</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">FastAPI</span><span class="chip">SQLite</span></div>
-      </div>
-
-      <div class="card">
-        <div class="icon">⚡</div>
-        <h3>TCC: Eficiência de ar-condicionado com IoT</h3>
-        <p>Dois ESP32 medem temperatura, umidade, tensão e corrente de uma sala e enviam os dados direto para a nuvem. Um modelo de machine learning, treinado em dados públicos de aparelhos split, avalia se o ar-condicionado está gastando mais do que deveria.</p>
-        <ul>
-          <li>Firmware com fila na flash e envio idempotente (sem perda de dados)</li>
-          <li>Sensores DHT22, DS18B20, ZMPT101B e ZMCT103C</li>
-        </ul>
-        <div class="chips"><span class="chip">ESP32</span><span class="chip">C++</span><span class="chip">PlatformIO</span><span class="chip">Supabase</span><span class="chip">scikit-learn</span><span class="chip">pandas</span></div>
       </div>
 
       <div class="card">
@@ -146,6 +139,17 @@
         <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">Docker</span></div>
       </div>
 
+      <div class="card">
+        <div class="icon">🧩</div>
+        <h3>ZenCode</h3>
+        <p>Plataforma base para as ferramentas de gestão da ZenCode: um núcleo comum com login, empresas, usuários, permissões, auditoria e PWA, e módulos sob medida para cada cliente.</p>
+        <ul>
+          <li>Um banco Supabase isolado por cliente (segurança e LGPD)</li>
+          <li>App instalável no celular e no PC (PWA + Tauri)</li>
+        </ul>
+        <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Tauri</span></div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -154,11 +158,11 @@
   <div class="wrap">
     <h2>Habilidades</h2>
     <div class="skills">
-      <div class="skill"><h4>Frontend</h4><p>React, TypeScript, Vite, Tailwind CSS, PWA</p></div>
-      <div class="skill"><h4>Backend</h4><p>Python, FastAPI, SQLAlchemy, Supabase, PostgreSQL, SQLite, JWT</p></div>
-      <div class="skill"><h4>IoT e embarcados</h4><p>ESP32, C++, PlatformIO, MQTT, sensores de energia e clima</p></div>
-      <div class="skill"><h4>Dados e IA</h4><p>scikit-learn, pandas, YOLO, OpenCV, Jupyter</p></div>
-      <div class="skill"><h4>DevOps</h4><p>Docker, Railway, Render, Fly.io, Git e GitHub</p></div>
+      <div class="skill"><h4>Banco de dados e SQL</h4><p>PostgreSQL, SQL (views, funções, triggers, RLS), modelagem de dados, SQLite, Supabase</p></div>
+      <div class="skill"><h4>Engenharia de dados</h4><p>Pipelines de ingestão, ETL, dados de IoT e séries temporais, MQTT, Docker</p></div>
+      <div class="skill"><h4>Análise de dados</h4><p>Python, pandas, Jupyter, matplotlib, Excel</p></div>
+      <div class="skill"><h4>IA e machine learning</h4><p>scikit-learn, detecção de anomalias, visão computacional (YOLO, OpenCV)</p></div>
+      <div class="skill"><h4>Desenvolvimento</h4><p>FastAPI, SQLAlchemy, React, TypeScript, Git e GitHub</p></div>
     </div>
   </div>
 </section>
@@ -166,7 +170,7 @@
 <section id="contato" class="contact">
   <div class="wrap">
     <h2>Contato</h2>
-    <p>Quer conversar sobre um projeto, uma vaga ou uma ideia? Me chame.</p>
+    <p>Estou em busca de oportunidades na área de dados. Quer conversar sobre uma vaga ou um projeto? Me chame.</p>
     <div class="btns">
       <a class="btn primary" href="https://github.com/MiguelrrZX" target="_blank" rel="noopener">GitHub</a>
       <!-- Descomente e preencha para mostrar mais contatos:
