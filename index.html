@@ -275,6 +275,14 @@
     .card > p, .card ul, details p, .about p, .hero p.lead { color: #000; }
     details { display: block; } details > * { display: block; }
   }
+  .hero { min-height: 0 !important; padding: 70px 0 70px; }
+  .hero::after { background: linear-gradient(180deg, rgba(229,9,20,.07), transparent 70%) !important; }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.8rem) !important; line-height: 1.02 !important; margin: 10px 0 14px !important; letter-spacing: -.02em; }
+  .hello { color: var(--red2) !important; font-weight: 600 !important; font-size: .95rem !important; }
+  .role { font-family: "Space Grotesk", Inter, sans-serif; font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: #e5e5e5; font-weight: 500; }
+  .hero p.lead { margin-top: 18px; color: var(--muted) !important; max-width: 620px; }
+  .meta-line { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+  .meta-line a { color: var(--muted); text-decoration: none; } .meta-line a:hover { color: #fff; }
 </style>
 </head>
 <body>
@@ -282,7 +290,7 @@
 
 <nav aria-label="Navegação principal">
   <div class="wrap">
-    <a class="logo" href="#inicio">Miguel Ribeiro Rodrigues<b>.</b></a>
+    <a class="logo" href="#inicio" aria-label="Miguel Ribeiro Rodrigues, início">MRR<b>.</b></a>
     <ul>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#trajetoria">Experiência</a></li>
@@ -296,26 +304,21 @@
 
 <main>
 <header class="hero" id="inicio">
-  <canvas id="net" aria-hidden="true"></canvas>
-  <div class="wrap hero-grid">
-    <div>
-    <p class="hello"><b>Miguel Ribeiro Rodrigues</b> · Dados · FIAP</p>
-    <h1>Pipelines de dados confiáveis, do dado bruto à <em>decisão</em>.</h1>
-    <p class="lead">Tecnólogo em Manufatura Avançada (FATEC-SP), estudante de dados na FIAP e Analista PLM Júnior na TECMES. Projetos práticos em SQL, PostgreSQL, Python e machine learning. Busco uma oportunidade em Engenharia de Dados ou Análise de Dados.</p>
+  <div class="wrap">
+    <p class="hello">Portfólio</p>
+    <h1>Miguel Ribeiro Rodrigues</h1>
+    <p class="role">Analista PLM Júnior na TECMES · Estudante de Dados na FIAP</p>
+    <p class="lead">Tecnólogo em Manufatura Avançada pela FATEC-SP, em transição para a área de dados. Aqui estão meus projetos com SQL, PostgreSQL, Python e machine learning.</p>
     <div class="btns">
       <a class="btn red" href="#projetos">Ver projetos</a>
-      <a class="btn" href="https://github.com/MiguelrrZX" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="curriculo.html">Currículo</a>
+      <a class="btn" href="https://github.com/MiguelrrZX" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <div class="stack-line" aria-label="Principais tecnologias">
-      <span>SQL</span><span>PostgreSQL</span><span>Python</span><span>pandas</span><span>ETL</span><span>Modelagem de dados</span><span>scikit-learn</span><span>Docker</span>
-    </div>
-    </div>
-    <div class="collage" aria-hidden="true">
-      <img class="c1" src="media/zencode-relatorios-do-dono.jpg" alt="">
-      <img class="c2" src="media/zencode-financeiro.jpg" alt="">
-      <img class="c3" src="media/zencode-previsao-e-probabilidade.jpg" alt="">
-    </div>
+    <ul class="meta-line">
+      <li>São Paulo, SP</li>
+      <li><a href="mailto:miguel.rodrigues3@hotmail.com">miguel.rodrigues3@hotmail.com</a></li>
+      <li>SQL · PostgreSQL · Python · pandas · scikit-learn</li>
+    </ul>
   </div>
 </header>
 
@@ -602,42 +605,7 @@
 
 
 
-  // rede de dados animada no fundo
-  const cv = document.getElementById('net');
-  const ctx = cv.getContext('2d');
-  let W, H, pts = [], mouse = { x: -999, y: -999 };
-  const size = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(90, Math.floor(W * H / 14000));
-    pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45 }));
-  };
-  const draw = () => {
-    ctx.clearRect(0, 0, W, H);
-    for (const p of pts) {
-      if (!reduce) { p.x += p.vx; p.y += p.vy; }
-      if (p.x < 0 || p.x > W) p.vx *= -1;
-      if (p.y < 0 || p.y > H) p.vy *= -1;
-    }
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[i];
-      for (let j = i + 1; j < pts.length; j++) {
-        const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 130) { ctx.strokeStyle = `rgba(229,9,20,${(1 - d / 130) * .5})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-      }
-      const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-      if (dm < 180) { ctx.strokeStyle = `rgba(255,59,59,${(1 - dm / 180) * .8})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
-      ctx.fillStyle = dm < 180 ? '#ff3b3b' : 'rgba(255,255,255,.6)';
-      ctx.beginPath(); ctx.arc(a.x, a.y, 1.8, 0, Math.PI * 2); ctx.fill();
-    }
-    if (!reduce) requestAnimationFrame(draw);
-  };
-  const hero = document.querySelector('.hero');
-  hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
-  hero.addEventListener('pointerleave', () => { mouse = { x: -999, y: -999 }; });
-  const ro = new ResizeObserver(size); ro.observe(cv);
-  size(); draw();
+
 }
 
 // ===== DEMOS INTERATIVAS (dados simulados) =====
