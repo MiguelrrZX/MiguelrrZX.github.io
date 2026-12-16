@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Miguel (MiguelrrZX) · Engenharia de Dados, SQL e Python</title>
-<meta name="description" content="Portfólio de Miguel, estudante de dados na FIAP com foco em Engenharia de Dados. Projetos com SQL, PostgreSQL, Python, pandas, ETL, pipelines de dados, machine learning e IA.">
+<title>Miguel Ribeiro Rodrigues · Engenharia de Dados, SQL e Python</title>
+<meta name="description" content="Portfólio de Miguel Ribeiro Rodrigues, estudante de dados na FIAP com foco em Engenharia de Dados. Projetos com SQL, PostgreSQL, Python, pandas, ETL, pipelines de dados, machine learning e IA.">
 <meta name="keywords" content="Engenharia de Dados, Data Engineering, Analista de Dados, Data Analytics, SQL, PostgreSQL, Python, pandas, ETL, ELT, pipeline de dados, modelagem de dados, machine learning, scikit-learn, IA, FIAP, estágio, júnior">
-<meta name="author" content="Miguel">
+<meta name="author" content="Miguel Ribeiro Rodrigues">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://miguelrrzx.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Miguel · Engenharia de Dados">
+<meta property="og:title" content="Miguel Ribeiro Rodrigues · Engenharia de Dados">
 <meta property="og:description" content="Pipelines de dados, SQL, Python e machine learning. Estudante de dados na FIAP.">
 <meta property="og:url" content="https://miguelrrzx.github.io/">
 <meta property="og:locale" content="pt_BR">
@@ -23,11 +23,12 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "Miguel",
+  "name": "Miguel Ribeiro Rodrigues",
   "alternateName": "MiguelrrZX",
   "url": "https://miguelrrzx.github.io/",
-  "jobTitle": "Estudante de Engenharia de Dados",
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "FIAP" },
+  "jobTitle": "Analista PLM Júnior",
+  "alumniOf": [{ "@type": "CollegeOrUniversity", "name": "FIAP" }, { "@type": "CollegeOrUniversity", "name": "Faculdade de Tecnologia de São Paulo (FATEC-SP)" }, { "@type": "EducationalOrganization", "name": "SENAI São Paulo" }],
+  "worksFor": { "@type": "Organization", "name": "TECMES" },
   "knowsAbout": ["Engenharia de Dados", "SQL", "PostgreSQL", "Python", "pandas", "ETL", "Pipelines de dados", "Modelagem de dados", "Data Analytics", "Machine Learning", "scikit-learn", "Inteligência Artificial"],
   "email": "mailto:miguel.rodrigues3@hotmail.com",
   "telephone": "+55-11-98639-8066",
@@ -104,6 +105,16 @@
   .tl h3 { font-size: 1.2rem; margin-top: 2px; }
   .tl .where { color: #e5e5e5; font-weight: 500; margin-bottom: 6px; }
   .tl p { color: #c4c4c4; max-width: 760px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 48px; }
+  .col-t { font-size: 1.25rem; margin-bottom: 20px; }
+  .certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+  .cert { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .cert .org { color: var(--red2); font-size: .85rem; font-weight: 600; }
+  .cert h3 { font-size: 1.2rem; }
+  .cert p { color: #c4c4c4; font-size: .93rem; }
+  .cert .date { color: #e5e5e5; font-size: .88rem; margin-top: auto; padding-top: 8px; }
+  .cert .id { color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
   /* PIPELINE */
   .pipe { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 14px; position: relative; }
   .step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 16px; cursor: pointer; transition: border-color .25s, transform .25s, background .25s; text-align: left; color: var(--text); font: inherit; }
@@ -271,13 +282,13 @@
 
 <nav aria-label="Navegação principal">
   <div class="wrap">
-    <a class="logo" href="#inicio">Miguel<b>.</b>dados</a>
+    <a class="logo" href="#inicio">Miguel Ribeiro Rodrigues<b>.</b></a>
     <ul>
       <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#trajetoria">Experiência</a></li>
       <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#certificados">Certificados</a></li>
       <li><a href="#requisitos">Requisitos</a></li>
-      <li><a href="#habilidades">Habilidades</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
   </div>
@@ -288,9 +299,9 @@
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
-    <p class="hello"><b>Miguel</b> · Engenharia de Dados · FIAP</p>
+    <p class="hello"><b>Miguel Ribeiro Rodrigues</b> · Dados · FIAP</p>
     <h1>Pipelines de dados confiáveis, do dado bruto à <em>decisão</em>.</h1>
-    <p class="lead">Estudante de dados na FIAP, com projetos práticos em SQL, PostgreSQL, Python e machine learning. Busco uma oportunidade de estágio ou júnior em Engenharia de Dados ou Análise de Dados.</p>
+    <p class="lead">Tecnólogo em Manufatura Avançada (FATEC-SP), estudante de dados na FIAP e Analista PLM Júnior na TECMES. Projetos práticos em SQL, PostgreSQL, Python e machine learning. Busco uma oportunidade em Engenharia de Dados ou Análise de Dados.</p>
     <div class="btns">
       <a class="btn red" href="#projetos">Ver projetos</a>
       <a class="btn" href="https://github.com/MiguelrrZX" target="_blank" rel="noopener">GitHub</a>
@@ -311,18 +322,18 @@
 <section id="sobre">
   <div class="wrap">
     <p class="kicker reveal">Sobre mim</p>
-    <h2 class="reveal">Perfil profissional</h2>
+    <h2 class="reveal">Da indústria para os dados</h2>
     <div class="about">
       <div class="reveal">
-        <p>Sou estudante na <strong>FIAP</strong>, com formação em <strong>Banco de Dados, Data Analytics, Data Engineering e Inteligência Artificial</strong>. Meu objetivo é atuar na área de dados, especialmente em <strong>Engenharia de Dados</strong>.</p>
-        <p>Nos meus projetos, cuido do caminho completo do dado: coleta (sensores, câmeras, formulários), ingestão confiável, modelagem em PostgreSQL, tratamento com Python e pandas, e modelos de machine learning que viram alertas e indicadores.</p>
-        <p>Também sou fundador da ZenCode, onde desenvolvo sistemas de gestão para empresas com o banco de dados no centro da solução: regras de negócio, segurança e auditoria escritas em SQL.</p>
+        <p>Sou <strong>Miguel Ribeiro Rodrigues</strong>. Comecei na indústria, com o técnico em <strong>Mecatrônica no SENAI</strong> e a graduação de <strong>Tecnólogo em Manufatura Avançada na FATEC-SP</strong>, voltada à Indústria 4.0, automação e machine learning.</p>
+        <p>Há mais de dois anos trabalho na <strong>TECMES</strong>, hoje como <strong>Analista PLM Júnior</strong>, com softwares industriais da Dassault Systèmes e processos estruturados de dados. Agora curso <strong>Banco de Dados, Data Science, Analytics, Data Engineering, Cloud Data Platforms e IA na FIAP</strong> para seguir carreira em <strong>Engenharia de Dados</strong>.</p>
+        <p>Nos meus projetos, cuido do caminho completo do dado: coleta, ingestão confiável, modelagem em PostgreSQL, tratamento com Python e pandas, e modelos de machine learning que viram alertas e indicadores.</p>
       </div>
       <div class="facts reveal">
-        <div class="fact"><strong>Formação</strong><span>FIAP: Banco de Dados, Data Analytics, Data Engineering e IA</span></div>
-        <div class="fact"><strong>Objetivo</strong><span>Vaga de estágio ou júnior em Engenharia de Dados ou Análise de Dados</span></div>
+        <div class="fact"><strong>Atuação atual</strong><span>Analista PLM Júnior na TECMES (São Paulo, híbrido)</span></div>
+        <div class="fact"><strong>Formação</strong><span>FIAP (em andamento) · FATEC-SP, Manufatura Avançada (concluído em 2026) · SENAI, Mecatrônica</span></div>
         <div class="fact"><strong>Foco técnico</strong><span>SQL, Python, pipelines ETL, modelagem de dados e machine learning</span></div>
-        <div class="fact"><strong>Experiência prática</strong><span>4 projetos práticos, da coleta do dado aos alertas</span></div>
+        <div class="fact"><strong>Objetivo</strong><span>Vaga em Engenharia de Dados ou Análise de Dados</span></div>
       </div>
     </div>
   </div>
@@ -331,11 +342,36 @@
 <section id="trajetoria">
   <div class="wrap">
     <p class="kicker reveal">Trajetória</p>
-    <h2 class="reveal">Formação e experiência</h2>
-    <div class="timeline">
-      <div class="tl reveal"><span class="when">Em andamento</span><h3>FIAP</h3><p class="where">Banco de Dados, Data Analytics, Data Engineering e Inteligência Artificial</p><p>Modelagem e administração de bancos de dados, SQL, análise de dados, pipelines de dados e fundamentos de IA.</p></div>
-      <div class="tl reveal"><span class="when">Atual</span><h3>Fundador e desenvolvedor</h3><p class="where">ZenCode</p><p>Desenvolvimento de sistemas de gestão para pequenas e médias empresas. Responsável pela modelagem do banco em PostgreSQL, regras de negócio em SQL (funções, triggers e Row Level Security), auditoria de dados, testes e entrega ao cliente.</p></div>
-      <div class="tl reveal"><span class="when">2026</span><h3>Trabalho de Conclusão de Curso</h3><p class="where">Pipeline de dados IoT + Machine Learning</p><p>Coleta de dados de sensores, ingestão idempotente em PostgreSQL, agregações em SQL, tratamento de dataset público com pandas e modelo de detecção de anomalias com scikit-learn.</p></div>
+    <h2 class="reveal">Experiência e formação</h2>
+    <div class="two">
+      <div>
+        <h3 class="col-t reveal">Experiência</h3>
+        <div class="timeline">
+          <div class="tl reveal"><span class="when">jul/2026 · atual</span><h3>Analista PLM Júnior</h3><p class="where">TECMES · São Paulo · Híbrido</p><p>Atuação com soluções de PLM (gestão do ciclo de vida do produto) da Dassault Systèmes, com especialização em Visual Scripting.</p></div>
+          <div class="tl reveal"><span class="when">out/2024 · set/2026</span><h3>Estagiário de Suporte Técnico</h3><p class="where">TECMES · São Paulo</p><p>Suporte a softwares industriais da Dassault Systèmes (CATIA, SOLIDWORKS, DELMIA, SIMULIA), atendimento a usuários internos e resolução de problemas técnicos complexos em processos estruturados de dados.</p></div>
+          <div class="tl reveal"><span class="when">Paralelo</span><h3>Fundador e desenvolvedor</h3><p class="where">ZenCode</p><p>Sistemas de gestão para pequenas e médias empresas, com modelagem em PostgreSQL, regras de negócio em SQL, auditoria e testes automatizados.</p></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="col-t reveal">Formação</h3>
+        <div class="timeline">
+          <div class="tl reveal"><span class="when">set/2026 · em andamento</span><h3>FIAP</h3><p class="where">Tecnólogo: Banco de Dados, Data Science, Analytics, Data Engineering, Cloud Data Platforms e IA</p></div>
+          <div class="tl reveal"><span class="when">ago/2023 · jun/2026</span><h3>FATEC-SP</h3><p class="where">Tecnólogo em Manufatura Avançada (concluído)</p><p>Indústria 4.0, automação, sistemas de manufatura, banco de dados e machine learning.</p></div>
+          <div class="tl reveal"><span class="when">2022</span><h3>SENAI São Paulo</h3><p class="where">Técnico em Mecatrônica</p><p>Mecânica, eletrônica e programação, com base em robótica, automação e sistemas industriais.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certificados">
+  <div class="wrap">
+    <p class="kicker reveal">Certificados</p>
+    <h2 class="reveal">Cursos e certificações</h2>
+    <div class="certs">
+      <div class="cert reveal"><span class="org">Anthropic · Claude Academy</span><h3>Introduction to Evals</h3><p>Avaliação sistemática de aplicações com IA: conjuntos de teste, métricas e engenharia de prompts.</p><span class="date">Emitido em dez/2026</span><span class="id">Credencial aab1c4e5b6dac870d8f5ff7b2e632b84</span></div>
+      <div class="cert reveal"><span class="org">Cisco Networking Academy</span><h3>English for IT 1</h3><p>Inglês técnico aplicado à área de tecnologia.</p><span class="date">Emitido em set/2025</span></div>
+      <div class="cert reveal"><span class="org">Cisco Networking Academy</span><h3>Introdução à Cibersegurança</h3><p>Fundamentos de segurança da informação, ameaças e proteção de dados.</p><span class="date">Emitido em out/2024</span><span class="id">Credencial 91da337c-ef38-4e1c-bf5b-6b525fcf2439</span></div>
     </div>
   </div>
 </section>
@@ -457,12 +493,13 @@
         <tr><td>SQL e modelagem relacional</td><td><span class="st ok">Prática</span></td><td>ZenCode: 82 tabelas em PostgreSQL, funções, triggers e 220 políticas de Row Level Security. TCC: views de agregação e calibração.</td></tr>
         <tr><td>Python para dados</td><td><span class="st ok">Prática</span></td><td>TCC: tratamento de 19 planilhas com pandas, modelos com scikit-learn. ZooVision: séries temporais e detecção de anomalias.</td></tr>
         <tr><td>Ingestão, armazenamento e processamento</td><td><span class="st ok">Prática</span></td><td>TCC: pipeline do sensor ao banco com envio idempotente (sem perda e sem duplicidade) e agregação horária.</td></tr>
+        <tr><td>Inglês técnico</td><td><span class="st ok">Certificado</span></td><td>English for IT 1 (Cisco Networking Academy).</td></tr>
         <tr><td>Qualidade, testes e versionamento (Git)</td><td><span class="st ok">Prática</span></td><td>ZenCode: testes de banco e de interface no GitHub Actions a cada alteração. ZooVision: testes com dados simulados.</td></tr>
         <tr><td>Governança, segurança e LGPD</td><td><span class="st ok">Prática</span></td><td>ZenCode: banco isolado por cliente, controle de acesso por perfil e auditoria de todas as alterações.</td></tr>
         <tr><td>Documentação de arquitetura e dados</td><td><span class="st ok">Prática</span></td><td>Arquitetura, dataset, decisões e limitações documentados nos repositórios do TCC e do ZenCode.</td></tr>
         <tr><td>Visualização de dados</td><td><span class="st ok">Prática</span></td><td>ZenCode: painéis e relatórios gerenciais. TCC: gráficos de análise com matplotlib.</td></tr>
         <tr><td>Containers e deploy em nuvem</td><td><span class="st ok">Prática</span></td><td>Vital Form: Docker com deploy em Railway, Render e Fly.io. ZenCode: PostgreSQL gerenciado (Supabase).</td></tr>
-        <tr><td>Nuvem AWS (S3, Glue, Athena)</td><td><span class="st est">Próximo passo</span></td><td>Na trilha de estudos, depois do aprofundamento em Python.</td></tr>
+        <tr><td>Nuvem AWS (S3, Glue, Athena)</td><td><span class="st est">Em formação</span></td><td>Cloud Data Platforms faz parte da graduação na FIAP, em andamento.</td></tr>
         <tr><td>Processamento distribuído (Spark/PySpark)</td><td><span class="st est">Próximo passo</span></td><td>Na trilha de estudos, depois do aprofundamento em Python.</td></tr>
         <tr><td>Orquestração (Airflow) e dbt</td><td><span class="st est">Próximo passo</span></td><td>Próximo projeto: pipeline diário com dados públicos do Banco Central (Python, SQL e agendamento no GitHub Actions).</td></tr>
       </tbody>
@@ -507,7 +544,7 @@
 </dialog>
 
 <footer>
-  <div class="wrap">© <span id="ano">2026</span> Miguel · Engenharia de Dados</div>
+  <div class="wrap">© <span id="ano">2026</span> Miguel Ribeiro Rodrigues · Engenharia de Dados</div>
 </footer>
 
 <script>
