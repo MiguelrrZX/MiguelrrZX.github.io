@@ -167,6 +167,19 @@
   dialog#zoom img { max-width: 96vw; max-height: 88vh; display: block; border-radius: 8px; background: #fff; }
   dialog#zoom p { color: #d4d4d4; text-align: center; margin-top: 8px; font-size: .9rem; }
   @media (max-width: 860px) { .show { grid-template-columns: 1fr; gap: 20px; } .show:nth-child(2) .media { order: 0; } }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 18px; }
+  .nums div { border-left: 2px solid var(--red); padding: 2px 0 2px 12px; }
+  .nums b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; line-height: 1.1; }
+  .nums span { color: var(--muted); font-size: .8rem; line-height: 1.3; display: block; }
+  .req { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .req th, .req td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .req th { color: var(--muted); font-weight: 500; font-size: .85rem; }
+  .req td:first-child { font-weight: 600; width: 28%; }
+  .req td:last-child { color: #c4c4c4; }
+  .st { display: inline-block; font-size: .78rem; font-weight: 600; padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
+  .st.ok { background: rgba(229,9,20,.15); color: var(--red2); }
+  .st.est { background: #1f1f1f; color: #d4d4d4; border: 1px dashed #555; }
+  @media (max-width: 700px) { .req thead { display: none; } .req tr { display: grid; padding: 12px 0; border-bottom: 1px solid var(--line); } .req td { border: 0; padding: 3px 0; width: auto !important; } }
   /* SKILLS */
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
   .skill { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; transition: border-color .3s; }
@@ -262,8 +275,8 @@
     <ul>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#trajetoria">Trajetória</a></li>
-      <li><a href="#pipeline">Como trabalho</a></li>
       <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#requisitos">Requisitos</a></li>
       <li><a href="#habilidades">Habilidades</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
@@ -281,7 +294,7 @@
     <div class="btns">
       <a class="btn red" href="#projetos">Ver projetos</a>
       <a class="btn" href="https://github.com/MiguelrrZX" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="#contato">Contato</a>
+      <a class="btn" href="curriculo.html">Currículo</a>
     </div>
     <div class="stack-line" aria-label="Principais tecnologias">
       <span>SQL</span><span>PostgreSQL</span><span>Python</span><span>pandas</span><span>ETL</span><span>Modelagem de dados</span><span>scikit-learn</span><span>Docker</span>
@@ -368,7 +381,9 @@
             <li>Previsão de ruptura de estoque e sugestão de compra a partir do histórico de vendas</li>
             <li>Um banco PostgreSQL por cliente, com regras em SQL (funções, triggers e Row Level Security)</li>
             <li>Auditoria automática de todas as alterações</li>
+            <li>Testes automatizados de banco e de interface rodando no GitHub Actions a cada alteração</li>
           </ul>
+          <div class="nums"><div><b>82</b><span>tabelas modeladas</span></div><div><b>220</b><span>políticas de segurança (RLS)</span></div><div><b>12</b><span>módulos de negócio</span></div><div><b>65</b><span>arquivos de testes</span></div></div>
           <div class="chips"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
           <button class="btn demo-btn" data-demo="zen" type="button">Abrir demonstração interativa</button>
         </div>
@@ -403,7 +418,9 @@
             <li>Views SQL de agregação horária e de calibração dos sensores</li>
             <li>Dataset público com 19 planilhas tratado e unificado com pandas</li>
             <li>Comparação de Regressão Linear, Random Forest e Gradient Boosting, e detector de anomalias com autoencoder</li>
+            <li>Arquitetura, dataset e limitações documentados no repositório</li>
           </ul>
+          <div class="nums"><div><b>19</b><span>planilhas unificadas</span></div><div><b>5 min</b><span>de intervalo entre leituras</span></div><div><b>27%</b><span>menos erro que a linha de base (MAE 0,218 x 0,300)</span></div></div>
           <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">IoT</span></div>
           <button class="btn demo-btn" data-demo="tcc" type="button">Abrir demonstração interativa</button>
         </div>
@@ -429,6 +446,30 @@
   </div>
 </section>
 
+<section id="requisitos">
+  <div class="wrap">
+    <p class="kicker reveal">Requisitos x Evidências</p>
+    <h2 class="reveal">O que uma vaga de Engenharia de Dados pede e onde eu mostro isso</h2>
+    <p class="reveal" style="color:#d4d4d4;margin:-18px 0 26px;max-width:760px">Comparação honesta entre os requisitos comuns de vagas de dados em grandes bancos e a minha experiência prática.</p>
+    <div class="scroll reveal"><table class="req">
+      <thead><tr><th>Requisito</th><th>Nível</th><th>Onde aparece</th></tr></thead>
+      <tbody>
+        <tr><td>SQL e modelagem relacional</td><td><span class="st ok">Prática</span></td><td>ZenCode: 82 tabelas em PostgreSQL, funções, triggers e 220 políticas de Row Level Security. TCC: views de agregação e calibração.</td></tr>
+        <tr><td>Python para dados</td><td><span class="st ok">Prática</span></td><td>TCC: tratamento de 19 planilhas com pandas, modelos com scikit-learn. ZooVision: séries temporais e detecção de anomalias.</td></tr>
+        <tr><td>Ingestão, armazenamento e processamento</td><td><span class="st ok">Prática</span></td><td>TCC: pipeline do sensor ao banco com envio idempotente (sem perda e sem duplicidade) e agregação horária.</td></tr>
+        <tr><td>Qualidade, testes e versionamento (Git)</td><td><span class="st ok">Prática</span></td><td>ZenCode: testes de banco e de interface no GitHub Actions a cada alteração. ZooVision: testes com dados simulados.</td></tr>
+        <tr><td>Governança, segurança e LGPD</td><td><span class="st ok">Prática</span></td><td>ZenCode: banco isolado por cliente, controle de acesso por perfil e auditoria de todas as alterações.</td></tr>
+        <tr><td>Documentação de arquitetura e dados</td><td><span class="st ok">Prática</span></td><td>Arquitetura, dataset, decisões e limitações documentados nos repositórios do TCC e do ZenCode.</td></tr>
+        <tr><td>Visualização de dados</td><td><span class="st ok">Prática</span></td><td>ZenCode: painéis e relatórios gerenciais. TCC: gráficos de análise com matplotlib.</td></tr>
+        <tr><td>Containers e deploy em nuvem</td><td><span class="st ok">Prática</span></td><td>Vital Form: Docker com deploy em Railway, Render e Fly.io. ZenCode: PostgreSQL gerenciado (Supabase).</td></tr>
+        <tr><td>Nuvem AWS (S3, Glue, Athena)</td><td><span class="st est">Estudando</span></td><td>Estudo em andamento.</td></tr>
+        <tr><td>Processamento distribuído (Spark/PySpark)</td><td><span class="st est">Estudando</span></td><td>Estudo em andamento.</td></tr>
+        <tr><td>Orquestração (Airflow) e dbt</td><td><span class="st est">Estudando</span></td><td>Próximo projeto do portfólio.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
 <section id="habilidades">
   <div class="wrap">
     <p class="kicker reveal">Habilidades</p>
@@ -440,7 +481,7 @@
       <div class="skill reveal"><h3>IA e machine learning</h3><ul><li>scikit-learn</li><li>Detecção de anomalias</li><li>Visão computacional</li><li>YOLO</li><li>OpenCV</li></ul></div>
       <div class="skill reveal"><h3>Desenvolvimento</h3><ul><li>FastAPI</li><li>SQLAlchemy</li><li>React</li><li>TypeScript</li><li>Git</li><li>GitHub</li></ul></div>
     </div>
-    <p class="learning reveal"><strong>Estudando agora:</strong> Apache Airflow, dbt e serviços de dados na nuvem (AWS).</p>
+    <p class="learning reveal"><strong>Estudando agora:</strong> AWS (S3, Glue, Athena), Spark/PySpark, Apache Airflow e dbt.</p>
   </div>
 </section>
 

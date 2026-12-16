@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currículo · Miguel · Engenharia de Dados</title>
+<meta name="description" content="Currículo de Miguel, estudante de dados na FIAP com foco em Engenharia de Dados: SQL, PostgreSQL, Python, pandas, ETL e machine learning.">
+<link rel="canonical" href="https://miguelrrzx.github.io/curriculo.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e5e5e5; color: #111; font: 15px/1.5 Arial, Helvetica, sans-serif; }
+  .bar { max-width: 820px; margin: 20px auto 0; display: flex; gap: 10px; justify-content: flex-end; padding: 0 16px; }
+  .bar a, .bar button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 8px; border: 1px solid #111; background: #fff; color: #111; cursor: pointer; text-decoration: none; min-height: 44px; }
+  .bar button { background: #c8102e; border-color: #c8102e; color: #fff; }
+  main { max-width: 820px; margin: 14px auto 40px; background: #fff; padding: 44px 52px; box-shadow: 0 6px 30px rgba(0,0,0,.12); }
+  h1 { font-size: 28px; line-height: 1.1; }
+  .role { font-size: 16px; color: #c8102e; font-weight: 700; margin-top: 4px; }
+  .contact { margin-top: 8px; font-size: 14px; color: #333; }
+  .contact a { color: #111; }
+  h2 { font-size: 14px; letter-spacing: .03em; color: #c8102e; border-bottom: 1.5px solid #c8102e; padding-bottom: 3px; margin: 22px 0 10px; }
+  h3 { font-size: 15px; }
+  .meta { color: #555; font-size: 13.5px; }
+  .item { margin-bottom: 12px; }
+  ul { margin: 4px 0 0 18px; }
+  li { margin-bottom: 3px; }
+  p { margin-bottom: 4px; }
+  .skills p { margin-bottom: 3px; }
+  @media (max-width: 640px) { main { padding: 26px 20px; } h1 { font-size: 24px; } }
+  @media print {
+    @page { size: A4; margin: 11mm 13mm; }
+    body { background: #fff; font-size: 11.3px; line-height: 1.38; }
+    h1 { font-size: 22px; } h2 { font-size: 12px; margin: 10px 0 6px !important; } h3 { font-size: 12.5px; } .meta { font-size: 11px; } .item { margin-bottom: 7px; } li { margin-bottom: 1px; }
+    .bar { display: none; }
+    main { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+    a { text-decoration: none; }
+
+    .item { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="./">← Voltar ao portfólio</a>
+  <button type="button" onclick="window.print()">Salvar em PDF / Imprimir</button>
+</div>
+<main>
+  <header>
+    <h1>Miguel</h1>
+    <p class="role">Estudante de Dados · Foco em Engenharia de Dados</p>
+    <p class="contact">São Paulo, SP · <a href="mailto:miguel.rodrigues3@hotmail.com">miguel.rodrigues3@hotmail.com</a> · (11) 98639-8066<br>
+      Portfólio: <a href="https://miguelrrzx.github.io">miguelrrzx.github.io</a> · GitHub: <a href="https://github.com/MiguelrrZX">github.com/MiguelrrZX</a></p>
+  </header>
+
+  <section>
+    <h2>OBJETIVO</h2>
+    <p>Estágio ou posição júnior em Engenharia de Dados ou Análise de Dados.</p>
+  </section>
+
+  <section>
+    <h2>RESUMO</h2>
+    <p>Estudante de dados na FIAP com experiência prática em todo o ciclo do dado: coleta, ingestão confiável, modelagem relacional em PostgreSQL, tratamento com Python e pandas e modelos de machine learning. Fundador da ZenCode, onde desenvolvo sistemas de gestão com regras de negócio, segurança e auditoria implementadas diretamente no banco de dados.</p>
+  </section>
+
+  <section>
+    <h2>FORMAÇÃO</h2>
+    <div class="item"><h3>FIAP</h3><p class="meta">Banco de Dados, Data Analytics, Data Engineering e Inteligência Artificial · Em andamento</p></div>
+  </section>
+
+  <section>
+    <h2>EXPERIÊNCIA</h2>
+    <div class="item"><h3>Fundador e Desenvolvedor · ZenCode</h3><p class="meta">Sistemas de gestão para pequenas e médias empresas · Atual</p>
+      <ul>
+        <li>Modelagem de 82 tabelas em PostgreSQL, com funções, triggers e 220 políticas de Row Level Security.</li>
+        <li>Banco de dados isolado por cliente para segurança e conformidade com a LGPD, com auditoria automática de alterações.</li>
+        <li>Relatórios gerenciais com comparação entre períodos e exportação para Excel e PDF; previsão de ruptura de estoque a partir do histórico de vendas.</li>
+        <li>12 módulos de negócio (estoque, vendas, compras, financeiro, fiscal, RH, manutenção, entre outros) e 65 arquivos de testes automatizados no GitHub Actions.</li>
+      </ul></div>
+  </section>
+
+  <section>
+    <h2>PROJETOS</h2>
+    <div class="item"><h3>Pipeline de dados IoT + Machine Learning (TCC)</h3><p class="meta">Python · SQL · PostgreSQL · pandas · scikit-learn · ESP32</p>
+      <ul>
+        <li>Pipeline do sensor ao banco com ingestão idempotente (sem perda e sem duplicidade) e views SQL de agregação horária.</li>
+        <li>Tratamento e unificação de dataset público com 19 planilhas usando pandas.</li>
+        <li>Comparação de Regressão Linear, Random Forest e Gradient Boosting: erro 27% menor que a linha de base (MAE 0,218 contra 0,300); detector de anomalias com autoencoder.</li>
+      </ul></div>
+    <div class="item"><h3>ZooVision · Visão computacional</h3><p class="meta">Python · YOLO · OpenCV · FastAPI · SQLite</p>
+      <ul>
+        <li>Monitoramento de comportamento animal por câmeras, com séries temporais por indivíduo e baseline por hora do dia (mediana e MAD).</li>
+        <li>Detecção estatística de anomalias persistentes, API REST e alertas por webhook.</li>
+      </ul></div>
+    <div class="item"><h3>Vital Form · Coleta de dados e relatórios</h3><p class="meta">Python · FastAPI · SQLAlchemy · PostgreSQL · Docker</p>
+      <ul>
+        <li>Sistema de formulários com fotos aplicado em uma empresa, com exportação em Excel, PDF e DOCX e deploy em nuvem com Docker.</li>
+      </ul></div>
+  </section>
+
+  <section class="skills">
+    <h2>COMPETÊNCIAS</h2>
+    <p><b>Banco de dados:</b> SQL, PostgreSQL, modelagem relacional, views, funções, triggers, Row Level Security, SQLite.</p>
+    <p><b>Engenharia e análise de dados:</b> Python, pandas, ETL, ingestão idempotente, séries temporais, Jupyter, matplotlib.</p>
+    <p><b>Machine learning:</b> scikit-learn, detecção de anomalias, visão computacional (YOLO, OpenCV).</p>
+    <p><b>Ferramentas:</b> Git, GitHub Actions, Docker, FastAPI, Supabase.</p>
+    <p><b>Estudando:</b> AWS (S3, Glue, Athena), Spark/PySpark, Apache Airflow, dbt.</p>
+  </section>
+</main>
+</body>
+</html>
